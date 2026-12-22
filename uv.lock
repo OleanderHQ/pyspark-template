@@ -1,6 +1,6 @@
 version = 1
-revision = 3
-requires-python = "==3.11.*"
+revision = 5
+requires-python = "==3.12.*"
 
 [[package]]
 name = "oleander-pyspark-template"
@@ -19,7 +19,7 @@ dev = [
 requires-dist = [{ name = "venv-pack", specifier = ">=0.2.0" }]
 
 [package.metadata.requires-dev]
-dev = [{ name = "pyspark", specifier = "==3.5.5" }]
+dev = [{ name = "pyspark", specifier = "==4.1.4" }]
 
 [[package]]
 name = "py4j"
@@ -32,12 +32,12 @@ wheels = [
 
 [[package]]
 name = "pyspark"
-version = "3.5.5"
+version = "4.1.4"
 source = { registry = "https://pypi.org/simple" }
 dependencies = [
     { name = "py4j" },
 ]
-sdist = { url = "https://files.pythonhosted.org/packages/5f/8f/b616ef710932ccdbabd8511e08890a677482ab2967b7cf276c09a02bc64c/pyspark-3.5.5.tar.gz", hash = "sha256:6effc9ce98edf231f4d683fd14f7270629bf8458c628d6a2620ded4bb34f3cb9", size = 317214975, upload-time = "2025-02-27T09:16:31.75Z" }
+sdist = { url = "https://files.pythonhosted.org/packages/98/d6/46ba9775802e578eb853bca200bf079327a2e8bb801684913041400ee287/pyspark-4.1.4.tar.gz", hash = "sha256:bcbd5e18690cf79d438e97210ad06fb8d451a251bb77becc2b0418868d2acd73", size = 455589214, upload-time = "2026-10-27T18:17:29.272Z" }
 
 [[package]]
 name = "venv-pack"
