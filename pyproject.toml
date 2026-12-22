@@ -3,12 +3,12 @@ name = "oleander-pyspark-template"
 version = "0.1.0"
 description = "Add your description here"
 readme = "README.md"
-requires-python = ">=3.11,<3.12"
+requires-python = ">=3.12,<3.13"
 dependencies = [
     "venv-pack>=0.2.0",
 ]
 
 [dependency-groups]
 dev = [
-    "pyspark==3.5.5",
+    "pyspark==4.1.4",
 ]

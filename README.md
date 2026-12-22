@@ -9,6 +9,8 @@ The repository uses:
 - `mylib/` for Python modules that are packaged as `pyFiles`
 - Docker to build the deployment virtual environment artifact
 
+It targets Oleander's Spark runtime: Spark 4.1.4, Iceberg 1.12.0 and Python 3.12.
+
 You can rename `entrypoint.py` and `mylib/` to fit your job layout.
 If you rename `mylib/`, update `PYFILES_MODULE` in `spark-job.mk` so `make pyfiles` zips the right package.
 
@@ -56,18 +58,38 @@ make pyfiles
 make environment
 ```
 
+The virtual environment must match the Python and CPU architecture the job runs on.
+The default, `linux/arm64`, matches Oleander-managed Spark. For your own Kubernetes
+cluster with amd64 nodes, build with:
+
+```bash
+make rebuild DOCKER_PLATFORM=linux/amd64
+```
+
 Rebuild from scratch:
 
 ```bash
 make rebuild
 ```
 
-## Deploy with oleander-cli
+## Run locally
 
-Configure the CLI first if needed:
+`./pyspark.sh` opens a PySpark shell and `./spark-submit.sh entrypoint.py` runs the job, both
+with your Oleander catalogs attached. They need Java 17 or 21 and the `oleander` CLI 1.0 or
+later:
 
 ```bash
-oleander configure
+uv sync --dev
+source .venv/bin/activate
+./pyspark.sh
+```
+
+## Deploy with the oleander CLI
+
+Sign in first if needed:
+
+```bash
+oleander login
 ```
 
 Build the artifacts:
@@ -89,8 +111,9 @@ Submit the uploaded job:
 ```bash
 oleander spark jobs submit entrypoint.py \
   --namespace <namespace> \
-  --name <job-name> \
-  --wait
+  --name <job-name>
 ```
+
+The command waits for the run to finish. Pass `--no-wait` to return once it is submitted.
 
 Adjust `--namespace`, `--name`, and any other submit options for your job.

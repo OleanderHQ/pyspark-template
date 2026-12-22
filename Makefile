@@ -8,8 +8,10 @@
 PYFILES_CONFIG := $(wildcard spark-job.mk)
 -include $(PYFILES_CONFIG)
 
-PYTHON_VERSION := 3.11
-DOCKER_PLATFORM := linux/amd64
+# Match Oleander's Spark image: Python 3.12, on arm64 nodes. For your own
+# Kubernetes cluster with amd64 nodes: make rebuild DOCKER_PLATFORM=linux/amd64
+PYTHON_VERSION := 3.12
+DOCKER_PLATFORM ?= linux/arm64
 DOCKER_TARGET := artifact
 OUT_DIR := out
 PYFILES_MODULE ?= mylib

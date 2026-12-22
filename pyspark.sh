@@ -4,8 +4,8 @@ set -euo pipefail
 
 SCRIPT_NAME="$(basename "$0")"
 PYSPARK_BIN="${PYSPARK_BIN:-pyspark}"
-ICEBERG_SPARK_RUNTIME_PACKAGE="org.apache.iceberg:iceberg-spark-runtime-3.5_2.12:1.10.1"
-ICEBERG_AWS_BUNDLE_PACKAGE="org.apache.iceberg:iceberg-aws-bundle:1.10.1"
+ICEBERG_SPARK_RUNTIME_PACKAGE="org.apache.iceberg:iceberg-spark-runtime-4.1_2.13:1.12.0"
+ICEBERG_AWS_BUNDLE_PACKAGE="org.apache.iceberg:iceberg-aws-bundle:1.12.0"
 OLEANDER_ICEBERG_REST_URI="https://iceberg.oleander.dev/catalog"
 S3TABLES_REST_URI_TEMPLATE='https://s3tables.{region}.amazonaws.com/iceberg'
 ICEBERG_EXTENSION="org.apache.iceberg.spark.extensions.IcebergSparkSessionExtensions"
@@ -240,24 +240,24 @@ def emit_s3tables_catalog(name, properties, credentials):
         emit_conf(f"{prefix}.s3.session-token", str(session_token))
 
 
-catalogs_doc = run_json(["oleander", "catalogs", "list", "-o", "json"])
+catalogs_doc = run_json(["oleander", "catalogs", "list", "--json"])
 catalogs = catalogs_doc.get("catalogs") if isinstance(catalogs_doc, dict) else catalogs_doc
 if catalogs is None:
     catalogs = []
 if not isinstance(catalogs, list):
-    fail("oleander catalogs list -o json returned an unexpected shape")
+    fail("oleander catalogs list --json returned an unexpected shape")
 
 for catalog in catalogs:
     if not isinstance(catalog, dict):
-        fail("oleander catalogs list -o json returned a non-object catalog entry")
+        fail("oleander catalogs list --json returned a non-object catalog entry")
 
     name = required(catalog, "catalog", "catalog entry")
-    properties = run_json(["oleander", "catalogs", "get", name, "-o", "json"])
+    properties = run_json(["oleander", "catalogs", "inspect", name, "--json"])
     if not isinstance(properties, dict):
-        fail(f"oleander catalogs get {name} -o json returned an unexpected shape")
+        fail(f"oleander catalogs inspect {name} --json returned an unexpected shape")
     catalog_type = str(properties.get("type", "")).lower()
 
-    credentials = run_json(["oleander", "catalogs", "credentials", name, "-o", "json"])
+    credentials = run_json(["oleander", "catalogs", "credentials", name, "--json"])
     if not isinstance(credentials, dict):
         fail(f"oleander credentials for catalog {name} returned an unexpected shape")
 
